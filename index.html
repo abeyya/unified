@@ -121,7 +121,42 @@
         }
         .premium-btn:hover { background: white; color: black; transform: translateY(-5px); }
         .close-luxury { margin-top: 40px; background: none; border: none; color: rgba(255,255,255,0.3); cursor: pointer; font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; }
+        
+		
 
+        @media (max-width: 768px) {
+        /* Mengubah susunan dari sampingan jadi atas-bawah */
+        .container {
+        flex-direction: column;
+       }
+
+    /* Mengecilkan ukuran nama agar tidak tabrakan */
+    .name-main {
+        font-size: 2.5rem; /* Ukuran lebih kecil untuk HP */
+        letter-spacing: 5px;
+    }
+
+    /* Menyesuaikan lebar sisi saat di-hover di HP */
+    .side:hover {
+        flex: 1.2;
+    }
+
+    /* Mengecilkan kartu profil agar pas di layar HP */
+    .luxury-card {
+        width: 95%;
+        padding: 30px 20px;
+    }
+
+    .luxury-card h2 {
+        font-size: 2rem;
+    }
+
+    .profile-frame {
+        width: 120px;
+        height: 120px;
+    }
+}
+		
     </style>
 </head>
 <body>
@@ -204,5 +239,4 @@
         }
     </script>
 </body>
-
 </html>
