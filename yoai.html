@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified: Andre & Febby Exclusive</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --andre-accent: #00e5ff;
+            --febby-accent: #ff00c8;
+            --gold: #d4af37;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background: #020202; 
+            color: white; 
+            overflow: hidden; 
+            height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* --- 1. INTRO ANIMATION --- */
+        #intro {
+            position: fixed; inset: 0; background: #000; z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            animation: slideAway 1s cubic-bezier(0.9, 0, 0.1, 1) forwards 3s;
+        }
+
+        .intro-title {
+            font-family: 'Syncopate', sans-serif; font-size: clamp(2rem, 8vw, 3.5rem);
+            letter-spacing: 20px; background: linear-gradient(to right, var(--andre-accent), var(--febby-accent), var(--andre-accent));
+            background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite, pulseGlow 2s infinite alternate;
+        }
+
+        @keyframes shine { to { background-position: 200% center; } }
+        @keyframes pulseGlow { 
+            from { filter: drop-shadow(0 0 10px var(--andre-accent)); } 
+            to { filter: drop-shadow(0 0 30px var(--febby-accent)); } 
+        }
+        @keyframes slideAway { to { transform: translateY(-100%); visibility: hidden; } }
+
+        /* --- 2. AURORA BACKGROUND & PARTICLES --- */
+        .aurora-bg { position: fixed; inset: 0; z-index: -2; background: radial-gradient(circle at 50% 50%, #0a0a1a, #020202); }
+        .particle { position: absolute; background: white; border-radius: 50%; animation: move linear infinite; opacity: 0.2; }
+        @keyframes move { from { transform: translateY(100vh); } to { transform: translateY(-10vh); } }
+
+        /* --- 3. SELECTION PAGE WITH FLOATING AURORA --- */
+        .container { display: flex; width: 100%; height: 100vh; position: relative; z-index: 5; }
+        
+        .side {
+            flex: 1; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; cursor: pointer; transition: 0.8s cubic-bezier(0.2, 1, 0.2, 1);
+            position: relative; overflow: hidden;
+        }
+
+        /* Efek Aurora Melayang & Bergerak Otomatis */
+        .side::before {
+            content: ""; position: absolute; width: 150%; height: 150%; top: -25%; left: -25%;
+            filter: blur(80px); opacity: 0.4; z-index: 1;
+            animation: auroraFloat 12s ease-in-out infinite alternate;
+        }
+        .andre-side::before { background: radial-gradient(circle, rgba(0,229,255,0.15) 0%, transparent 70%); }
+        .febby-side::before { background: radial-gradient(circle, rgba(255,0,200,0.15) 0%, transparent 70%); animation-delay: -6s; }
+
+        @keyframes auroraFloat {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            50% { transform: translate(5%, 10%) rotate(5deg) scale(1.1); }
+            100% { transform: translate(-5%, -5%) rotate(-5deg) scale(1); }
+        }
+
+        .side:hover { flex: 1.4; background: rgba(255,255,255,0.03); }
+
+        .name-main {
+            font-family: 'Syncopate', sans-serif; font-size: 4.5rem; letter-spacing: 10px;
+            z-index: 10; transition: 0.5s; position: relative;
+        }
+        .andre-side .name-main { color: var(--andre-accent); text-shadow: 0 0 30px rgba(0,229,255,0.4); }
+        .febby-side .name-main { color: var(--febby-accent); text-shadow: 0 0 30px rgba(255,0,200,0.4); }
+
+        /* --- 4. LUXURY PROFILE OVERLAY --- */
+        .overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.95);
+            z-index: 1000; display: flex; justify-content: center; align-items: center;
+            opacity: 0; pointer-events: none; transition: 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+            backdrop-filter: blur(25px);
+        }
+        .overlay.active { opacity: 1; pointer-events: all; }
+
+        .luxury-card {
+            position: relative; width: 90%; max-width: 500px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            padding: 60px 40px; border-radius: 40px;
+            border: 1px solid var(--border); text-align: center;
+            transform: translateY(100px) scale(0.9); transition: 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+        }
+        .overlay.active .luxury-card { transform: translateY(0) scale(1); }
+
+        .profile-frame { position: relative; width: 180px; height: 180px; margin: 0 auto 30px; }
+        .profile-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); padding: 10px; }
+        .profile-frame::before {
+            content: ""; position: absolute; inset: -5px; border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.2); animation: orbit 10s linear infinite;
+        }
+        @keyframes orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        .luxury-card h2 { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; margin-bottom: 5px; font-style: italic; }
+        .role { font-size: 0.7rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 40px; }
+        .link-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .premium-btn {
+            padding: 15px; border: 1px solid var(--border); border-radius: 12px;
+            text-decoration: none; color: white; font-size: 0.8rem; letter-spacing: 2px;
+            background: rgba(255,255,255,0.02); transition: 0.4s;
+        }
+        .premium-btn:hover { background: white; color: black; transform: translateY(-5px); }
+        .close-luxury { margin-top: 40px; background: none; border: none; color: rgba(255,255,255,0.3); cursor: pointer; font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; }
+
+    </style>
+</head>
+<body>
+
+    <div id="intro">
+    <div style="text-align: center;">
+        <h1 class="intro-title">UNIFIED</h1>
+        <p class="intro-subtitle">THE DIGITAL SPACE OF US</p>
+    </div>
+</div>
+
+    <div class="aurora-bg"></div>
+    <div id="particles"></div>
+
+    <div class="container">
+        <div class="side andre-side" onclick="openP('andre')">
+            <h2 class="name-main">ANDRE</h2>
+            <p style="letter-spacing: 8px; font-size: 0.6rem; opacity: 0.4; z-index: 10;">EST. 2026 • VIEW DOSSIER</p>
+        </div>
+        <div class="side febby-side" onclick="openP('febby')">
+            <h2 class="name-main">FEBBY</h2>
+            <p style="letter-spacing: 8px; font-size: 0.6rem; opacity: 0.4; z-index: 10;">EST. 2026 • VIEW DOSSIER</p>
+        </div>
+    </div>
+
+    <div id="andre-ov" class="overlay">
+        <div class="luxury-card">
+            <div class="profile-frame">
+                <img src="hm.jpeg" class="profile-img">
+            </div>
+            <h2 style="color: var(--andre-accent)">Andre Wijaya</h2>
+            <p class="role">Executive Developer</p>
+            <div class="link-grid">
+			    <p><b>Hobi:</b> Gaming🎮 & Watch Anime🎬😎</p>
+                <p><b>Skill:</b> Office, Algoritma, Editing💥💙</p>
+                <a href="https://www.instagram.com/andrewijj_?igsh=MW1nbXQwd2luZzl6OA==" class="premium-btn">INSTAGRAM</a>
+                <a href="https://www.tiktok.com/@andree.kun?_r=1&_t=ZS-93fSRzNWjVx" class="premium-btn">TIKTOK</a>
+                <a href="https://wa.me/‪628138771936" class="premium-btn">WHATSAPP</a>
+                <a href="mailto:aw9138603@gmail.com" class="premium-btn">EMAIL</a>
+            </div>
+            <button class="close-luxury" onclick="closeP('andre')">[ CLOSE ]</button>
+        </div>
+    </div>
+
+    <div id="febby-ov" class="overlay">
+        <div class="luxury-card">
+            <div class="profile-frame">
+                <img src="cantik.jpeg" class="profile-img">
+            </div>
+            <h2 style="color: var(--febby-accent)">Febby Anggrayna Puspitasari</h2>
+            <p class="role">Creative Director</p>
+            <div class="link-grid">
+			    <p><b>Hobi:</b> Ngoding💻 & Desain cute🎀</p>
+                <p><b>Skill:</b> HTML, CSS, Canva🎨</p>
+                <a href="https://www.instagram.com/febbyanggrn_?igsh=MW1qZ2s5cmQxeWd0aQ%3D%3D&utm_source=qr" class="premium-btn">INSTAGRAM</a>
+                <a href="https://www.tiktok.com/@loadingpersonn?_r=1&_t=ZS-93dtUjLJWxo" class="premium-btn">TIKTOK</a>
+                <a href="https://wa.me/6285755765840" class="premium-btn">WHATSAPP</a>
+                <a href="https://x.com/fanggrayna32507?s=21" class="premium-btn">X</a>
+            </div>
+            <button class="close-luxury" onclick="closeP('febby')">[ CLOSE ]</button>
+        </div>
+    </div>
+
+    <script>
+        function openP(n) { document.getElementById(n + '-ov').classList.add('active'); }
+        function closeP(n) { document.getElementById(n + '-ov').classList.remove('active'); }
+
+        // Create Luxury Particles
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 40; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            let size = Math.random() * 3;
+            p.style.width = size + 'px';
+            p.style.height = size + 'px';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(p);
+        }
+    </script>
+</body>
+</html>
